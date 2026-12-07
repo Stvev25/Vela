@@ -17,7 +17,7 @@ jobs:
       - name: Build
         run: |
           chmod +x build.sh
-          ./build.sh
+          CFLAGS="-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0" ./build.sh
       - name: Upload shim
         uses: actions/upload-artifact@v4
         with:
