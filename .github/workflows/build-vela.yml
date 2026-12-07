@@ -1,0 +1,28 @@
+name: build-vela
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build gcc-aarch64-linux-gnu
+      - name: Build
+        run: |
+          chmod +x build.sh
+          ./build.sh
+      - name: Upload shim
+        uses: actions/upload-artifact@v4
+        with:
+          name: vela-bin
+          path: |
+            build/vela.bin
+            build/*.elf
+          if-no-files-found: warn
